@@ -305,7 +305,7 @@ div.stButton > button:active{
             "📂 Upload CSV File",
             "🕒 History",
             "👤 Profile"
-        ]
+        ],
         label_visibility="collapsed"
     )
     
