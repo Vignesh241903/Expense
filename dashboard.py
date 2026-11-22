@@ -156,6 +156,11 @@ header{ visibility:hidden; }
     letter-spacing:0.3px;
 }
 
+/* hide the radio widget's own label so it doesn't show as an empty pill */
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"]{
+    display:none !important;
+}
+
 /* Radio buttons container */
 .stRadio > div {
     gap: 10px;
@@ -294,13 +299,14 @@ div.stButton > button:active{
 
     # SIDEBAR MENU
     menu = st.sidebar.radio(
-        " ",
+        "Navigation menu ",
         [
             "📈 Charts",
             "📂 Upload CSV File",
             "🕒 History",
             "👤 Profile"
         ]
+        label_visibility="collapsed"
     )
     
     if "username" not in st.session_state:
@@ -916,7 +922,6 @@ QUESTION: {question}
         )
 
         st.markdown('<div class="profile-card">', unsafe_allow_html=True)
-        st.markdown('<div class="profile-section-title">💬 Feedback</div>', unsafe_allow_html=True)
 
         feedback = st.text_area(
             "Write your feedback here...",
@@ -939,8 +944,6 @@ QUESTION: {question}
                     st.success("Feedback Sent Successfully ✅")
                 else:
                     st.error(f"Couldn't send feedback: {err}")
-
-        st.markdown('</div>', unsafe_allow_html=True)
 
         st.markdown(
             """
