@@ -780,14 +780,24 @@ QUESTION: {question}
                 render_light_table(data, max_rows=200)
 
                 st.write("")
-                if st.button("🗑️ Clear History", type="primary", use_container_width=True):
-                    os.remove(csv_path)
-                    excel_path = "Data/expense.xlsx"
-                    if os.path.exists(excel_path):
-                        os.remove(excel_path)
-                        
-                    st.success("History cleared successfully! 🧹")
-                    st.rerun()
+                 if st.button("🗑️ Clear History", type="primary", use_container_width=True):
+                    st.session_state.confirm_clear = True
+
+                if st.session_state.get("confirm_clear"):
+                    st.warning("⚠️ This will permanently delete all your transaction history. This cannot be undone.")
+                    yes_col, no_col = st.columns(2)
+                    with yes_col:
+                        if st.button("✅ Yes, delete everything", use_container_width=True):
+                            os.remove(csv_path)
+                            excel_path = "Data/expense.xlsx"
+                            if os.path.exists(excel_path):
+                                os.remove(excel_path)
+                            st.session_state.confirm_clear = False
+                            st.rerun()
+                    with no_col:
+                        if st.button("❌ Cancel", use_container_width=True):
+                            st.session_state.confirm_clear = False
+                            st.rerun()
             except Exception as e:
                 st.error(f"Error loading history data: {e}")
         else:
@@ -890,8 +900,6 @@ QUESTION: {question}
             unsafe_allow_html=True
         )
 
-        hidden_password = "•" * len(st.session_state.password)
-
         st.markdown(
             f"""
             <div class="profile-card">
@@ -907,10 +915,6 @@ QUESTION: {question}
                 <div class="info-row">
                     <span class="info-label">🪪 Username</span>
                     <span class="info-value">{st.session_state.username}</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">🔒 Password</span>
-                    <span class="info-value">{hidden_password}</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">🕒 Login Time</span>
