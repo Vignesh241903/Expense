@@ -11,7 +11,8 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-st.markdown("""
+def apply_login_css():
+    st.markdown("""
 <style>
 
 /* ================= COLOR SYSTEM =================
@@ -172,8 +173,25 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(div.login-card-marker) {
     box-shadow: 0 8px 30px rgba(15,23,42,0.06);
 }
 
+
+/* Force the light look even if Streamlit falls back to its dark theme */
+[data-testid="stToolbar"] { display: none; }
+[data-testid="stDecoration"] { display: none; }
+[data-testid="stStatusWidget"] { display: none; }
+
+[data-testid="stWidgetLabel"] p { color: #334155 !important; }
+
+.stTextInput [data-baseweb="input"],
+.stTextInput [data-baseweb="base-input"] {
+    background-color: #F8FAFC !important;
+    border-radius: 12px !important;
+}
+.stTextInput input { color: #0F172A !important; }
+
 </style>
 """, unsafe_allow_html=True)
+
+apply_login_css()
 
 if "show_login" not in st.session_state:
     st.session_state.show_login = False
@@ -371,6 +389,7 @@ st.write("")
 
 
 def show_login():
+    apply_login_css()
     # HIDE SIDEBAR
     st.markdown("""
     <style>
